@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Habits Form</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <h2 class="text-center mb-4">Social Habits Survey</h2>
+        <form method="POST" action="/predict-personality">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.tsa.label(class="form-label") }}
+                {{ form.tsa(class="form-control", placeholder="Enter hours (0-24)") }}
+                {% for error in form.tsa.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.sf.label(class="form-label") }}
+                {{ form.sf(class="form-select") }}
+                {% for error in form.sf.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.sea.label(class="form-label") }}
+                {{ form.sea(class="form-control", placeholder="Events per month") }}
+                {% for error in form.sea.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.go.label(class="form-label") }}
+                {{ form.go(class="form-control", placeholder="Days per week (0-7)") }}
+                {% for error in form.go.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.das.label(class="form-label") }}
+                {{ form.das(class="form-select") }}
+                {% for error in form.das.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.fcs.label(class="form-label") }}
+                {{ form.fcs(class="form-control", placeholder="Number of Friends") }}
+                {% for error in form.fcs.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.pf.label(class="form-label") }}
+                {{ form.pf(class="form-control", placeholder="Posts per month") }}
+                {% for error in form.pf.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="text-center">
+                {{ form.submit(class="btn btn-primary px-4") }}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

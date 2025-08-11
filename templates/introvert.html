@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Introvert — You Are an Introvert</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#7dd3fc; --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #071428 0%, #0b1220 100%);
+      color:#e6eef6;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .card{
+      width:100%;
+      max-width:720px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:28px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    header{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .badge{
+      width:64px;height:64px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),#60a5fa);
+      color:#022233;
+      font-weight:700;
+      font-size:20px;
+      box-shadow:0 6px 18px rgba(45,212,255,0.08), inset 0 -6px 12px rgba(255,255,255,0.06);
+    }
+    h1{margin:0;font-size:1.35rem;letter-spacing:-0.2px}
+    p.lead{margin:8px 0 0;color:var(--muted)}
+    .traits{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .trait{
+      background:var(--glass);
+      border-radius:10px;
+      padding:10px 12px;
+      color:#cfe9f8;
+      font-size:0.95rem;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .cta{
+      margin-top:20px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    button{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(125,211,252,0.18);
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    button.secondary{
+      color:var(--muted);
+      border-color: rgba(255,255,255,0.03);
+    }
+    footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
+    @media (prefers-reduced-motion: no-preference){
+      .card{transform: translateY(0); transition: transform 360ms ease;}
+      .card:hover{transform: translateY(-6px)}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <header>
+      <div class="badge" aria-hidden="true">I</div>
+      <div>
+        <h1 id="title">You Are an Introvert</h1>
+        <p class="lead">Quiet energy, thoughtful presence, and time-to-recharge are your superpowers.</p>
+      </div>
+    </header>
+
+    <section aria-label="Short description">
+      <p>
+        Saying "I am an introvert" is not a limitation — it's a description of how you gain energy.
+        You likely prefer smaller groups, deeper conversations, and time alone to reflect and create.
+      </p>
+
+      <div class="traits" aria-hidden="false">
+        <div class="trait">Enjoys solitude</div>
+        <div class="trait">Prefers meaningful conversations</div>
+        <div class="trait">Observant & reflective</div>
+        <div class="trait">Needs downtime after social events</div>
+      </div>
+
+      <div class="cta">
+        <button onclick="showTip()">Quick tip</button>
+        <button class="secondary" onclick="download()">Save as note</button>
+      </div>
+
+      <footer id="tip" hidden>
+        Tip: Schedule quiet time after busy days — it's not selfish, it's refueling.
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    function showTip(){
+      const f = document.getElementById('tip');
+      f.hidden = !f.hidden;
+      if(!f.hidden) f.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    function download(){
+      const content = [
+        "You are an introvert.",
+        "Traits: enjoys solitude, prefers meaningful conversations, observant, needs downtime after social events.",
+        "Tip: Schedule quiet time to recharge."
+      ].join("\\n\\n");
+      const blob = new Blob([content], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'introvert-note.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
